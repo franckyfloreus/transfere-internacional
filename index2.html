@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ht"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FRANCKY92 v4.0 - FIX BOUTON</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#fff7ed;color:#111}
+header{background:#f97316;color:#fff;padding:14px;text-align:center}
+.wrap{padding:12px}.card{background:#fff;border:2px solid #fdba74;border-radius:14px;padding:14px;margin-bottom:12px}
+h2{margin:0 0 8px;color:#ea580c}label{display:block;margin:10px 0 4px;font-weight:bold}
+input,select{width:100%;padding:14px;font-size:17px;border:2px solid #ccc;border-radius:10px}
+button{cursor:pointer}button.big{width:100%;padding:14px;border:0;border-radius:10px;background:#f97316;color:#fff;font-size:18px;font-weight:bold;margin-top:10px}
+button.red{background:#dc2626}button.green{background:#16a34a}button.gray{background:#e5e7eb;color:#111}
+.row{display:flex;gap:8px}.row>*{flex:1}.item{border:1px solid #eee;border-radius:10px;padding:10px;margin-top:8px;background:#fffbeb}
+.small{font-size:13px;color:#555}.hidden{display:none}.bigbal{font-size:32px;font-weight:bold}
+#welcomeBanner{background:#16a34a;color:#fff;padding:14px;border-radius:14px;text-align:center;font-weight:bold;font-size:18px;margin-bottom:12px}
+#balanceBar{background:#fff7ed;border:2px solid #f97316;border-radius:14px;padding:12px;text-align:center;margin-bottom:12px}
+</style></head><body>
+<div style="background:#111;color:#fff;padding:8px;text-align:center">🌍 LANG: <select id="langSelect" onchange="setLang(this.value)" style="padding:8px;font-size:16px;width:auto;display:inline-block"><option value="ht">🇭🇹 Kreyòl</option><option value="fr">🇫🇷 Français</option><option value="es">🇪🇸 Español</option><option value="en">🇺🇸 English</option><option value="zh">🇨🇳 中文</option><option value="pt">🇧🇷 Português - Brezil</option><option value="sw">🌍 Kiswahili - Afrik</option></select></div>
+<header><h1>FRANCKY92</h1><p>📧 franckyfloreus@gmail.com • ▶️ @franckyfloreus • VÈSYON v4.0 FIX</p><p>Frè: Ayiti 4% • Sendomeng / Kiba / Lòt Peyi 7% • Ajan Otorize: 80 sou chak 1000 (60 ajan / 20 admin) - Peye 25</p></header>
+<div id="gate"><div class="wrap"><div class="card" style="border:3px solid #16a34a;background:#f0fdf4"><h2>👑 EGZANP - Kijan l mache</h2><div class="item"><b>1. ADMINISTRASYON</b> kreye <b>Ajan Otorize</b><br><b>2. AJAN OTORIZE</b> antre sou <b>paj pa l</b>, li kreye <b>kliyan pa l yo apa</b>, ak modpas diferan<br><b>3. AJAN OTORIZE</b> ap viv soti nan <b>lòt biznis pa l apa</b> — biznis pa l la separe, li pa mele ak Admin an<br><b>4. ANTRÈ AJAN OTORIZE</b> — se la li antre</div><button class="big green" type="button" onclick="document.getElementById('gAcc').scrollIntoView();document.getElementById('gAcc').focus();">👑 ANTRÈ AJAN OTORIZE - Peze Isit La</button><p class="small">Ajan Otorize a mete nimewo kont li a nan Antre a anwo a, epi li ap wè paj pa l la sèlman, ak kliyan pa l yo.</p></div><div id="welcomeBanner" class="hidden"></div>
+<div class="card"><h2>Antre / Kreye Kont</h2><p class="small">⚠️ Nimewo kont ou se SÈL pou antre. Li PA parèt sou okenn paj, okenn resi.</p>
+<div class="row"><button class="big" type="button" onclick="gateTab('login')">Mwen Gen Kont</button><button class="big green" type="button" onclick="gateTab('create')">Kreye Kont Mwen</button></div></div>
+<div id="gateLogin" class="card"><h2>🔐 Antre</h2><label>Nimewo Kont (6 chif)</label><input id="gAcc" placeholder="Ex: 123456" inputmode="numeric"><label>Konfime Nimewo Kont</label><input id="gAcc2" placeholder="Tape l ankò" inputmode="numeric"><button class="big" type="button" onclick="gateLogin()">Antre</button><p id="gateMsg" class="small"></p><label>Kle Admin</label><input id="gAdminKey" type="password" placeholder="Kle Admin"><button class="big gray" type="button" onclick="gateAdmin()">Antre kòm Admin</button></div>
+<div class="card"><h2>📢 PIBLIKASYON - Tout moun ka wè sa, san antre</h2><div id="pubsPublic"></div></div>
+<div id="gateCreate" class="card hidden"><h2>✍️ Kreye Kont</h2><label>Non ou</label><input id="gcName" placeholder="Non + Siyati"><label>Nimewo Kont ou</label><input id="gcAcc" placeholder="Ex: 123456" inputmode="numeric"><label>Konfime Nimewo Kont</label><input id="gcAcc2" placeholder="Tape l ankò" inputmode="numeric"><label>Ki kalite kont?</label><select id="gcType"><option value="kliyan">Kliyan</option><option value="ajan">Ajan</option><option value="vande">Vandè</option></select><p class="small" style="color:#dc2626;font-weight:bold">⚠️ Ajan Otorize: SÈL Admin ka kreye l.</p><label>Peyi</label><select id="gcCountry"><option>Haiti</option><option>Rep. Dominikèn</option><option>Kiba / Cuba</option><option>USA</option><option>Lot Peyi</option></select><label>Telefòn</label><input id="gcPhone" placeholder="Telefòn"><button class="big green" type="button" onclick="gateCreate()">Kreye Kont Mwen</button><p id="gateCreateMsg" class="small"></p></div>
+</div></div>
+<div id="app" class="hidden"><div class="wrap">
+<div id="balanceBar"><div id="balanceName">-</div><div class="bigbal" id="balanceMain">0 Goud</div><div id="balancePeso">0 Peso</div><div class="small" id="balanceInfo"></div><div id="agentBalBox" class="hidden" style="margin-top:8px;background:#dcfce7;padding:10px;border-radius:10px"><b>💰 BALANS KOMISYON AJAN OTORIZE</b><div id="agentCommBal" style="font-size:24px;font-weight:bold">0 Goud</div><div class="small">80 sou chak 1000 • 60 pou ou, 20 admin • Peye otomatik chak 25</div></div><div class="small" id="balanceUpdated"></div><div class="row" style="margin-top:8px"><button type="button" onclick="backupDownload()" style="padding:10px">⬇️ Backup Tout</button><button type="button" onclick="document.getElementById('restoreFile').click()" style="padding:10px">⬆️ Retabli Backup</button></div><input type="file" id="restoreFile" class="hidden" accept=".json" onchange="restoreBackup(this)"></div>
+<div id="adminQuickMenuBtn" class="hidden" style="text-align:right"><button type="button" onclick="toggleAdminMenu()" style="background:#111;color:#fff;padding:12px;border-radius:50px;font-weight:bold">☰ TI MENI ADMIN</button></div>
+<div id="adminQuickMenu" class="hidden" style="background:#fff;border:3px solid #111;border-radius:14px;padding:12px"><h3>☰ TI MENI ADMIN</h3><input id="quickSearch" placeholder="🔍 Tape non moun nan..." oninput="renderQuickMenu()"><div id="quickList"></div><button type="button" onclick="toggleAdminMenu()" style="width:100%;padding:10px;margin-top:8px">Fèmen Meni</button></div>
+<div class="card" style="border:3px solid #25D366"><h2>📤 PATAJE</h2><div class="row"><button class="big green" type="button" onclick="shareWhatsApp()">💬 WhatsApp</button><button class="big" type="button" style="background:#1877F2" onclick="shareFacebook()">📘 Facebook</button></div><div class="row"><button class="big" type="button" style="background:#FF0000" onclick="shareYouTube()">▶️ YouTube @franckyfloreus</button><button class="big" type="button" style="background:#111" onclick="sharePDF()">📄 PDF</button></div><div class="row"><button class="big" type="button" style="background:#7c3aed" onclick="openScanner()">📷 Scanner / Kamera</button><button class="big" type="button" style="background:#0ea5e9" onclick="openVideoChat()">📹 Video Chat Gratis</button></div><p class="small">📧 franckyfloreus@gmail.com • ▶️ @franckyfloreus</p><p class="small" id="shareMsg"></p><div id="scannerBox" class="hidden"><input type="file" accept="image/*" capture="environment" onchange="onScanPhoto(this)"><video id="scanVideo" autoplay playsinline style="width:100%;display:none"></video><canvas id="scanCanvas" style="display:none"></canvas><div class="row"><button type="button" onclick="startCamera()">▶️ Louvri Kamera</button><button type="button" onclick="takePhoto()">📸 Pran Foto</button><button type="button" onclick="stopCamera()">⏹️ Fèmen</button></div><div id="scanResult"></div></div><div id="videoBox" class="hidden"><label>Non Chanm Video a</label><input id="videoRoom" value="FRANCKY92"><button class="big" type="button" style="background:#0ea5e9" onclick="startVideoChat()">▶️ Antre nan Video Chat</button></div></div>
+<nav style="display:flex;flex-wrap:wrap;gap:6px"><button type="button" onclick="showPage('admin',this)" id="navAdmin" class="hidden" style="flex:1;padding:12px">PAJ ADMIN</button><button type="button" onclick="showPage('ajanOtorize',this)" id="navAgent" class="hidden" style="flex:1;padding:12px;background:#16a34a;color:#fff">💰 PAJ AJAN OTORIZE</button><button type="button" onclick="showPage('pubs',this)" style="flex:1;padding:12px">📢 PIBLIKASYON</button><button type="button" onclick="showPage('kliyan',this)" style="flex:1;padding:12px">PAJ KLIYAN</button><button type="button" onclick="showPage('sms',this)" style="flex:1;padding:12px;background:#0ea5e9;color:#fff">💬 SMS</button><button type="button" onclick="showPage('transfert',this)" style="flex:1;padding:12px">TRANSFÈ</button><button type="button" onclick="showPage('retr',this)" style="flex:1;padding:12px">RETRÈ</button><button type="button" onclick="showPage('depo',this)" style="flex:1;padding:12px">DEPO</button><button type="button" onclick="logoutApp()" style="flex:1;padding:12px;background:#dc2626;color:#fff;border:0;border-radius:10px">SOTI</button></nav>
+<section id="admin" class="hidden"><div class="card"><h2>PAJ ADMIN</h2><label>Kle Admin</label><input id="adminKey" type="password"><button class="big" type="button" onclick="loginAdmin()">Antre Admin</button><p id="adminMsg" class="small"></p></div><div id="adminZone" class="hidden"><div class="card"><h2>Balans Total Admin</h2><div class="bigbal" id="totalBal">0 Goud</div><div id="totalBalPeso">0 Peso</div></div>
+<div class="card" style="border:3px solid #dc2626"><h2>🔍 BA RECHÈCH ADMIN - Tape Non Moun nan</h2><input id="adminSearch" placeholder="🔍 Ekri non moun nan..." oninput="renderAll()"><div id="adminSearchResult"></div></div>
+<div class="card" style="border:3px solid #16a34a"><h2>👑 KREYE AJAN OTORIZE - ADMIN SÈLMAN</h2><label>Non Ajan Otorize a</label><input id="aoName" placeholder="Non moun nan"><label>Telefòn li</label><input id="aoPhone" placeholder="Telefòn li"><label>Nimewo Kont</label><input id="aoAcc" placeholder="Ex: 123456" inputmode="numeric"><label>Peyi</label><select id="aoCountry"><option>Rep. Dominikèn</option><option>Haiti</option><option>Kiba / Cuba</option><option>USA</option><option>Lot Peyi</option></select><button class="big green" type="button" onclick="createAgentOtorize()">Kreye Ajan Otorize Sa A</button><p id="aoMsg" class="small"></p></div>
+<div class="card"><h2>Recharge Kliyan - Ak NON + TELEFÒN</h2><label>Non moun nan</label><input id="aName"><label>Telefòn moun nan</label><input id="aPhone"><label>Peyi</label><select id="aCountry"><option>Haiti</option><option>Rep. Dominikèn</option><option>Kiba / Cuba</option><option>USA</option><option>Lot Peyi</option></select><label>Montan Goud</label><input id="aAmt" type="number"><label>Montan Peso</label><input id="aAmtPeso" type="number"><label>Tip</label><select id="aType"><option value="kliyan">Kliyan</option><option value="otorize">Ajan Otorize</option><option value="ajan">Ajan</option><option value="vande">Vandè</option></select><button class="big" type="button" onclick="saveClient()">Sove / Recharge</button><p id="adminRechargeMsg" class="small"></p></div>
+<div class="card"><h2>📢 ADMIN PIBLIYE</h2><label>Tit</label><input id="pubTitle"><label>Mesaj</label><input id="pubText"><label>Peyi</label><select id="pubCountry"><option>Tout Peyi</option><option>Haiti</option><option>Rep. Dominikèn / Sendomeng</option><option>Kiba / Cuba</option><option>USA</option><option>Lot Peyi</option></select><button class="big" type="button" onclick="addPub()">Pibliye</button></div>
+<div class="card"><h2>👥 Tout Kliyan ak Ajan</h2><div id="adminClients"></div></div><div class="card"><h2>Tout Tranzaksyon (Admin sèlman)</h2><div id="adminTx"></div></div></div></section>
+<section id="ajanOtorize" class="hidden"><div class="card" style="background:#dcfce7"><h2>🏪 BIZNIS PA M APA - AJAN OTORIZE</h2><p>Biznis sa a se pa m. Li apa, li pa mele ak Administrasyon an. M ap viv soti ladan l. Kliyan pa m yo se pou mwen sèlman.</p></div><div class="card"><h2>💰 PAJ AJAN OTORIZE - SENDOMENG</h2><div class="item" style="background:#dcfce7"><b>BALANS KOMISYON ESPECIAL OU</b><div id="agentPageCommBal" style="font-size:32px;font-weight:bold">0 Goud</div></div></div><div class="card"><h2>📐 KONSTRIKSYON 80 SOU CHAK 1000 GOUD</h2><div class="item">Sou chak 1000 Goud: Total 80 Goud • 60 pou ou, Ajan Otorize • 20 pou Admin<br>1,000 = 80 (60/20) • 5,000 = 400 (300/100) • 10,000 = 800 (600/200)</div></div><div class="card"><h2>📅 KI LÈ W AP TOUCHE?</h2><div class="item">Chak dat 25, sistèm lan mete komisyon an otomatik nan balans prensipal ou.</div></div><div class="card" style="border:3px solid #16a34a"><h2>👥 KLIYAN PA M - AJAN OTORIZE</h2><p class="small">Ou, Ajan Otorize, ou ka kreye kliyan pa ou yo apa, pou travay biznis ou. Chak kliyan gen modpas pa l diferan. Kliyan sa yo se pou ou sèlman, lòt ajan pa ka wè yo.</p><label>Non Kliyan an</label><input id="agCliName" placeholder="Non kliyan an"><label>Telefòn Kliyan an</label><input id="agCliPhone" placeholder="Telefòn kliyan an"><label>Nimewo Kont Kliyan an</label><input id="agCliAcc" placeholder="Ex: 123456" inputmode="numeric"><label>Modpas Kliyan an (diferan pou chak kliyan)</label><input id="agCliPass" type="password" placeholder="Modpas kliyan an"><label>Konfime Modpas la</label><input id="agCliPass2" type="password" placeholder="Tape modpas la ankò"><label>Peyi Kliyan an</label><select id="agCliCountry"><option>Rep. Dominikèn</option><option>Haiti</option><option>Kiba / Cuba</option><option>USA</option><option>Lot Peyi</option></select><button class="big green" type="button" onclick="agentCreateClient()">Kreye Kliyan Pa M Nan</button><p id="agCliMsg" class="small"></p><h3>📋 Lis Kliyan Pa M Yo</h3><div id="agentClientsList"></div></div><div class="card" style="border:3px solid #f97316"><h2>💰 DE OPSYON POU TOUCHE KOMISYON AN</h2><div class="item"><b>Opsyon 1 - Touche Kounye A:</b><br>Si Ajan an pa vle tann dat 25 lan, li peze bouton anba a, sa li benefisyè a ap moute sou balans li otomatik, kounye a.<br><br><b>Opsyon 2 - Kite l pou 25 lan:</b><br>Si li kite l, sistèm lan ap ranbouse l otomatik chak dat 25, san li pa bezwen peze anyen.</div><div class="item" style="background:#dcfce7;text-align:center"><b>BALANS KOMISYON OU KÒNYE A</b><div id="agentCommBalBtn" style="font-size:32px;font-weight:bold">0 Goud</div></div><button class="big green" type="button" onclick="claimCommissionNow()">💰 TOUCHE KOMISYON M KÒNYE A - Moute sou Balans Mwen</button><p id="claimMsg" class="small"></p><p class="small">Si ou peze bouton sa a, tout komisyon ou a ap antre nan balans prensipal ou touswit. Si ou pa peze l, li ap rete nan komisyon an, epi sistèm lan ap peye ou otomatik dat 25 lan.</p></div><div class="card"><h2>📊 Istwa Komisyon Mwen</h2><div id="agentTx"></div></div></section>
+<section id="pubs" class="hidden"><div class="card"><h2>📢 PIBLIKASYON</h2><div id="pubsList"></div></div></section>
+<section id="kliyan" class="hidden"><div class="card"><h2>PAJ KLIYAN / AJAN</h2><div id="cHello"></div></div><div class="card"><h2>🤝 PATAJE BALANS</h2><label>Non moun nan</label><input id="sName"><label>Telefòn moun nan</label><input id="sPhone"><label>Montan Goud</label><input id="sAmt" type="number"><button class="big green" type="button" onclick="shareBalance()">Pataje Balans</button><div id="sRes"></div></div><div class="card"><h2>Istwa Mwen</h2><p class="small">⏳ Resi yo rete 30 jou sou paj ou. Apre 30 jou chak resi efase poukont li, youn pa youn. Yo rete sou paj Admin an.</p><div id="cTx"></div></div></section>
+<section id="sms" class="hidden"><div class="card"><h2>💬 TOUT SMS TELEFÒN LAN - MOUTE SOU SISTÈM LAN</h2><p class="small">Tout SMS ki antre nan telefòn ou an ap moute isit la otomatik, chak 10 segonn. Ou pa bezwen kopye yo alamen.</p><div class="row"><button class="big" type="button" style="background:#0ea5e9" onclick="loadSMS()">🔄 Rafrechi SMS Kounye A</button><button class="big green" type="button" onclick="testSMS()">➕ Teste Yon SMS</button></div><p class="small" id="smsStatus">Ap tann SMS...</p><label>🔍 Chèche SMS ak Nimewo Telefòn</label><input id="smsSearch" placeholder="Ekri nimewo telefòn nan..." oninput="renderSMS()"><div id="smsList"></div></div>
+<div class="card"><h2>⚙️ Kijan pou Konekte Telefòn ou a?</h2><div class="item"><b>Opsyon 1 - MacroDroid (pi fasil, gratis):</b><br>1. Enstale MacroDroid<br>2. Kreye Macro: Trigger = SMS Received (Tout SMS)<br>3. Action = HTTP Request (POST) → URL Apps Script ou a<br>4. Body: {action:"sms", phone:"[sms_number]", message:"[sms_message]", date:"[sms_date]"}<br><br><b>Opsyon 2 - App SMS Forwarder:</b><br>Forward tout SMS yo sou email franckyfloreus@gmail.com oswa sou Apps Script la.</div></div></section>
+<section id="transfert" class="hidden"><div class="card"><h2>TRANSFÈ - Ak NON + TELEFÒN</h2><label>Non moun kap resevwa</label><input id="tName" placeholder="Non moun kap resevwa"><label>Telefòn Moun k ap Resevwa</label><input id="tPhone"><label>Fason Moun nan ap Touche</label><select id="tMethod"><option>Natcash</option><option>MonCash</option><option>Lajan Kach</option></select><label>Deviz</label><select id="tCurr" onchange="calcTransfer()"><option>Goud</option><option>Peso</option></select><label>Montan ou Voye</label><input id="tAmt" type="number" oninput="calcTransfer()"><div class="item"><b>📊 KALKIL OTOMATIK</b><div id="calcDetail" class="small">Mete montan an.</div></div><p class="small">Ayiti 4% • Sendomeng / Kiba / Lòt Peyi 7% • 100 Peso = 210 Goud</p><button class="big" type="button" onclick="doTransfer()">Voye Transfè</button><div id="tRes"></div></div></section>
+<section id="retr" class="hidden"><div class="card"><h2>RETRÈ</h2><label>Non moun kap resevwa</label><input id="rName" placeholder="Non moun kap resevwa"><label>Deviz</label><select id="rCurr"><option>Goud</option><option>Peso</option></select><label>Montan</label><input id="rAmt" type="number"><label>Telefòn</label><input id="rPhone"><button class="big red" type="button" onclick="doRetrait()">Mande Retrè</button><div id="rRes"></div></div></section>
+<section id="depo" class="hidden"><div class="card"><h2>DEPO</h2><label>Non moun kap resevwa</label><input id="dName" placeholder="Non moun kap resevwa"><label>Deviz</label><select id="dCurr"><option>Goud</option><option>Peso</option></select><label>Montan</label><input id="dAmt" type="number"><label>Telefòn moun nan</label><input id="dPhone"><label>Metòd</label><select id="dMethod"><option>Natcash</option><option>MonCash</option><option>Lajan Kach</option></select><button class="big green" type="button" onclick="doDepo()">Mande Depo</button><div id="dRes"></div></div></section>
+</div></div>
+<script>
+var ADMIN_KEY="809419";
+var GOOGLE_URL="https://script.google.com/macros/s/AKfycbxBITuXxupos3lr3VOL6RApAL5BN6iiqvBfu9gjaseX6IqS2vj1sf4HI8qRLhgZReYv6w/exec";
+var clients=[]; var txs=[]; var pubs=[]; var isAdmin=false; var currentClient=null;
+try{clients=JSON.parse(localStorage.getItem('francky92_clients')||'[]');}catch(e){clients=[];}
+try{txs=JSON.parse(localStorage.getItem('francky92_txs')||'[]');}catch(e){txs=[];}
+try{pubs=JSON.parse(localStorage.getItem('francky92_pubs')||'[]');}catch(e){pubs=[];}
+
+// AJOUT SÈLMAN - Kont Administrasyon an pou antre ak nimewo kont li
+// Anvan sa, Admin te ka antre sèlman ak Kle Admin. Kounye a, li ka antre tou ak nimewo kont li 809419 nan Antre a.
+(function(){
+  try{
+    var deja=null; for(var i=0;i<clients.length;i++){if(String(clients[i].acc)==='809419'){deja=clients[i];break;}}
+    if(!deja){
+      clients.push({name:'Administrasyon General',acc:'809419',country:'Haiti',phone:'43974322',password:'809419',balance:0,balancePeso:0,commBal:0,limit:0,type:'admin',blocked:false,created:new Date().toLocaleString(),isAdminAccount:true});
+      try{localStorage.setItem('francky92_clients',JSON.stringify(clients));}catch(e){}
+    }
+  }catch(e){}
+})();
+function maskPhone(p){p=String(p||""); if(p.length<=4) return "***"; return "***"+p.slice(-4);}
+function findByPhone(ph){return clients.find(function(x){return String(x.phone).trim()===String(ph).trim();});}
+function findByNamePhone(n,ph){var c=clients.find(function(x){return x.name.toLowerCase().trim()===String(n).toLowerCase().trim() && String(x.phone).trim()===String(ph).trim();}); return c||findByPhone(ph);}
+function makeReceipt(tx){return "FRANCKY92 - RESI OTOMATIK\nTip: "+tx.type+"\nDat: "+tx.date+"\nSoti: "+(tx.fromName||"")+" - "+maskPhone(tx.fromPhone)+"\nPou: "+(tx.name||"")+" - "+maskPhone(tx.phone)+"\nMontan: "+(tx.amt||0)+" Goud\nKontak: franckyfloreus@gmail.com\nMèsi!";}
+function resiHTML(tx){var r=makeReceipt(tx);return '<div class="item"><b>RESI OTOMATIK</b><br><pre style="white-space:pre-wrap">'+r+'</pre><button class="big green" type="button" onclick="window.open(\'https://wa.me/?text=\'+encodeURIComponent(makeReceiptFromBtn(this))+\',\'_blank\')">WhatsApp Resi</button></div>';}
+function makeReceiptFromBtn(btn){var pre=btn.parentNode.querySelector('pre'); return pre?pre.textContent:"FRANCKY92";}
+function feeRateFor(c){return c==='Haiti'?0.04:0.07;}
+function isOlder30(tx){var d=new Date(tx.date); if(isNaN(d)) return false; return (Date.now()-d.getTime())/(1000*60*60*24)>30;}
+function save(){try{localStorage.setItem('francky92_clients',JSON.stringify(clients));localStorage.setItem('francky92_txs',JSON.stringify(txs));localStorage.setItem('francky92_pubs',JSON.stringify(pubs));}catch(e){} saveToGoogle(); renderPubs();}
+function saveToGoogle(){try{if(!GOOGLE_URL) return; var data={clients:clients,txs:txs,pubs:pubs}; fetch(GOOGLE_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({action:"saveFrancky92",data:data})}).catch(function(){});}catch(e){}}
+function renderPubs(){var h=pubs.map(function(x,i){return '<div class="item"><b>'+x.title+'</b> • '+x.country+' • '+x.date+'<br>'+x.text+(isAdmin?' <button type="button" onclick="delPub('+i+')">Efase (Admin)</button>':'')+'</div>';}).join('')||'Poko gen piblikasyon.'; var a=document.getElementById('pubsPublic'); if(a) a.innerHTML=h; var b=document.getElementById('pubsList'); if(b) b.innerHTML=h;}
+function addPub(){if(!isAdmin){alert('Admin sèlman');return;} var ti=document.getElementById('pubTitle').value.trim(), tx=document.getElementById('pubText').value.trim(), co=document.getElementById('pubCountry').value; if(!ti||!tx){alert('Mete tit ak mesaj');return;} pubs.unshift({title:ti,text:tx,country:co,date:new Date().toLocaleString()}); save(); alert('Pibliye!');}
+function delPub(i){if(!isAdmin) return; if(!confirm('Efase?')) return; pubs.splice(i,1); save();}
+function addCommission(amtGoud, actor){
+  // KONDISYON KOMISYON - SONJE:
+  // Sou chak 1000 Goud: Total 80 Peso
+  // - 20 Peso pou Administrasyon General la
+  // - Rete 60 Peso
+  // Si se AJAN OTORIZE ki fè tranzaksyon an dirèk: Ajan an gen 60 Peso pou kont li
+  // Si se YOUN NAN KLIYAN li yo ki fè l: Kliyan an gen 20 Peso, Ajan an rete 40 Peso sèlman (paske fòk li peye kliyan pa l yo)
+  if(!amtGoud) return;
+  var units=Math.floor(amtGoud/1000); if(!units) return;
+  var a = actor || currentClient;
+  var note = '';
+  if(a && a.type==='otorize'){
+    // Ajan dirèk: 60 pou li, 20 admin
+    a.commBal=(a.commBal||0)+units*60;
+    note='80 sou 1000: 20 Admin + 60 Ajan (dirèk - ajan an fè l pou kont li)';
+    txs.unshift({date:new Date().toLocaleString(),type:'KOMISYON AJAN - DIREK',from:'SYSTEM',to:a.acc,name:a.name,amt:units*60,fromName:'SYSTEM',fromPhone:'',phone:a.phone,note:note});
+  } else if(a && a.agentOwner){
+    // Kliyan ajan an fè l: 20 pou kliyan an, 40 pou ajan an, 20 admin
+    var owner = clients.find(function(x){return String(x.acc)===String(a.agentOwner);});
+    a.balance=(a.balance||0)+units*20; // 20 pou kliyan an
+    if(owner){ owner.commBal=(owner.commBal||0)+units*40; } // 40 rete pou ajan an
+    note='80 sou 1000: 20 Admin + 20 Kliyan ('+a.name+') + 40 Ajan ('+(owner?owner.name:'')+') - ajan an peye kliyan pa l';
+    txs.unshift({date:new Date().toLocaleString(),type:'KOMISYON AJAN - KLIYAN LI',from:'SYSTEM',to:a.acc,name:a.name,amt:units*80,fromName:'SYSTEM',fromPhone:'',phone:a.phone,note:note});
+  } else {
+    // Lòt kliyan (pa gen ajan): tout 80 ale nan Admin - pa gen ajan
+    txs.unshift({date:new Date().toLocaleString(),type:'KOMISYON ADMIN',from:'SYSTEM',to:'ADMIN',name:'Admin',amt:units*80,fromName:'SYSTEM',fromPhone:'',phone:'',note:'80 sou 1000 - pa gen ajan'});
+  }
+}
+function renderAgentClients(){
+  try{
+    var el=document.getElementById('agentClientsList'); if(!el) return;
+    if(!currentClient || currentClient.type!=='otorize'){el.innerHTML='Antre kòm Ajan Otorize pou wè kliyan pa ou yo.'; return;}
+    var list=clients.filter(function(c){return c.agentOwner===currentClient.acc;});
+    el.innerHTML='<div class="item" style="background:#fef3c7"><b>💰 BALANS PA M (AJAN OTORIZE): '+(currentClient.balance||0)+' Goud / '+(currentClient.balancePeso||0)+' Peso</b><br><span class="small">Se ak kòb sa a ou ap rechaje kliyan pa ou yo. Si ou pa gen kòb, ou pap ka rechaje yo. Administrasyon General la rechaje ou anvan, apre ou rechaje kliyan pa ou yo.</span></div>' + list.map(function(c){
+      var idx=clients.indexOf(c);
+      return '<div class="item"><b>👤 '+c.name+'</b> '+(c.blocked?'⛔ BLOKE':'✅ Aktif')+' • '+maskPhone(c.phone)+' • '+c.country+'<br>Balans: <b>'+(c.balance||0)+' Goud / '+(c.balancePeso||0)+' Peso</b><br>Modpas: ••••<div class="row"><button type="button" onclick="agentRechargeClient('+idx+')" style="background:#16a34a;color:#fff;padding:10px">💰 Rechaje Kliyan Sa A (ak Kòb Pa M)</button><button type="button" onclick="agentToggleBlockClient('+idx+')" style="padding:10px">⛔ Bloke / Debloke</button></div></div>';
+    }).join('')||'Ou poko kreye okenn kliyan.';
+  }catch(e){}
+}
+function agentRechargeClient(idx){
+  try{
+    var cli=clients[idx];
+    if(!currentClient || currentClient.type!=='otorize'){alert('Sèl Ajan Otorize'); return;}
+    if(cli.agentOwner!==currentClient.acc){alert('Kliyan sa a pa pou ou.'); return;}
+    if(cli.blocked){alert('Kliyan sa a bloke. Debloke l anvan.'); return;}
+    var amt=prompt('RECHAJE KLIYAN - '+cli.name+'\nBalans PA OU: '+(currentClient.balance||0)+' Goud\nBalans Kliyan an: '+(cli.balance||0)+' Goud\nMete montan ou vle rechaje kliyan an (ak kòb pa ou):','');
+    if(amt===null) return; amt=parseFloat(amt||0);
+    if(!amt || amt<=0){alert('Mete montan'); return;}
+    if((currentClient.balance||0) < amt){alert('❌ OU PA GEN KÒB ASE!\nBalans pa ou: '+(currentClient.balance||0)+' Goud\nOu vle rechaje: '+amt+' Goud\n\nMande Administrasyon General la rechaje ou anvan, apre ou ap ka rechaje kliyan pa ou yo.'); return;}
+    currentClient.balance-=amt; cli.balance+=amt;
+    txs.unshift({date:new Date().toLocaleString(),type:'RECHAJE AJAN OTORIZE -> KLIYAN PA L',from:currentClient.acc,to:cli.acc,name:cli.name,amt:amt,fromName:currentClient.name,fromPhone:currentClient.phone,phone:cli.phone,note:'Ajan rechaje kliyan pa l ak kòb pa l'});
+    try{localStorage.setItem('francky92_clients',JSON.stringify(clients));localStorage.setItem('francky92_txs',JSON.stringify(txs));}catch(e){}
+    alert('✅ '+cli.name+' resevwa '+amt+' Goud soti nan balans pa ou.\nNouvo balans pa ou: '+currentClient.balance+' Goud');
+    renderAgentClients(); refreshBalance();
+  }catch(e){alert('Erè: '+e.message);}
+}
+function agentToggleBlockClient(idx){
+  try{
+    var cli=clients[idx];
+    if(!currentClient || currentClient.type!=='otorize'){alert('Sèl Ajan Otorize'); return;}
+    if(cli.agentOwner!==currentClient.acc){alert('Kliyan sa a pa pou ou.'); return;}
+    cli.blocked=!cli.blocked;
+    try{localStorage.setItem('francky92_clients',JSON.stringify(clients));}catch(e){}
+    alert(cli.name+(cli.blocked?' BLOKE.':' DEBLOKE.'));
+    renderAgentClients();
+  }catch(e){alert('Erè: '+e.message);}
+}
+
+function claimCommissionNow(){
+  try{
+    if(!currentClient || currentClient.type!=='otorize'){alert('Sèl Ajan Otorize ka touche komisyon.'); return;}
+    var amt=currentClient.commBal||0;
+    var msg=document.getElementById('claimMsg');
+    if(!amt || amt<=0){if(msg){msg.textContent='❌ Ou pa gen komisyon pou touche kounye a. Komisyon ou: 0 Goud.'; msg.style.color='#dc2626';} alert('Ou pa gen komisyon pou touche.'); return;}
+    if(!confirm('Ou vle touche '+amt+' Goud kounye a?\nLi ap moute sou balans prensipal ou touswit.')) return;
+    currentClient.balance=(currentClient.balance||0)+amt;
+    currentClient.commBal=0;
+    txs.unshift({date:new Date().toLocaleString(),type:'TOUCHE KOMISYON KOUNYE A',from:'SYSTEM',to:currentClient.acc,name:currentClient.name,amt:amt,fromName:'SYSTEM',fromPhone:'',phone:currentClient.phone,note:'Ajan an peze bouton Touche Kounye A - komisyon moute sou balans li'});
+    try{localStorage.setItem('francky92_clients',JSON.stringify(clients));localStorage.setItem('francky92_txs',JSON.stringify(txs));}catch(e){}
+    if(msg){msg.textContent='✅ '+amt+' Goud moute sou balans ou! Nouvo balans ou: '+currentClient.balance+' Goud. Komisyon ou kounye a: 0.'; msg.style.color='#16a34a';}
+    alert('✅ '+amt+' Goud moute sou balans ou!');
+    refreshBalance(); renderAgentClients();
+    var b=document.getElementById('agentCommBalBtn'); if(b) b.textContent='0 Goud';
+  }catch(e){alert('Erè: '+e.message);}
+}
+function loginClient(){if(!currentClient) return; document.getElementById('cHello').innerHTML='<h2>Bonjou, '+currentClient.name+'</h2><p>Telefòn: '+maskPhone(currentClient.phone)+'</p>'; var list=txs.filter(function(t){return (String(t.phone)===String(currentClient.phone)||t.name===currentClient.name) && !isOlder30(t);}); document.getElementById('cTx').innerHTML=list.map(function(t){return '<div class="item">'+t.date+' • <b>'+t.type+'</b><br>'+(t.fromName||'')+' → '+(t.name||'')+' • '+(t.amt||0)+' Goud</div>'+resiHTML(t);}).join('')||'Poko gen istwa'; var at=document.getElementById('agentTx'); if(at){at.innerHTML=txs.filter(function(t){return t.type==='KOMISYON AJAN'||t.type==='PEMAN KOMISYON 25';}).map(function(t){return '<div class="item">'+t.date+' • '+t.type+' • '+(t.amt||0)+' Goud</div>';}).join('')||'Poko gen komisyon.';}}
+function calcTransfer(){var amt=parseFloat(document.getElementById('tAmt').value||0); var curr=document.getElementById('tCurr').value; var rate=feeRateFor(currentClient?currentClient.country:'Haiti'); var fee=amt*rate; var net=amt-fee; document.getElementById('calcDetail').innerHTML='Ou voye: '+amt+' '+curr+'<br>Frè ('+(rate*100)+'%): '+fee.toFixed(2)+'<br>Moun nan ap resevwa: '+net.toFixed(2)+' '+curr;}
+function doTransfer(){if(!currentClient){alert('Antre anvan');return;} var name=document.getElementById('tName').value.trim(), phone=document.getElementById('tPhone').value.trim(), amt=parseFloat(document.getElementById('tAmt').value||0), curr=document.getElementById('tCurr').value, method=document.getElementById('tMethod').value; if(!name||!phone){alert('Mete NON + TELEFÒN moun nan');return;} var dest=findByNamePhone(name,phone); if(!dest){alert('Moun sa pa gen kont.');return;} if(amt<=0){alert('Mete montan');return;} var rate=feeRateFor(currentClient.country); var fee=amt*rate, net=amt-fee; if(curr==='Goud'){if(currentClient.balance<amt){alert('Balans ou pa ase');return;} currentClient.balance-=amt; dest.balance+=net;}else{if(currentClient.balancePeso<amt){alert('Balans Peso ou pa ase');return;} currentClient.balancePeso-=amt; dest.balancePeso+=net;} var amtGoud=curr==='Peso'?amt*2.1:amt; addCommission(amtGoud, currentClient); var tx={date:new Date().toLocaleString(),type:'TRANSFÈ',from:currentClient.acc,to:dest.acc,name:dest.name,amt:net,fromName:currentClient.name,fromPhone:currentClient.phone,phone:dest.phone,note:method}; txs.unshift(tx); save(); loginClient(); document.getElementById('tRes').innerHTML='<b>Transfè fèt! '+dest.name+' resevwa '+net.toFixed(2)+' '+curr+'</b>'+resiHTML(tx);}
+function shareBalance(){if(!currentClient) return; var name=document.getElementById('sName').value.trim(), phone=document.getElementById('sPhone').value.trim(), amt=parseFloat(document.getElementById('sAmt').value||0); if(!name||!phone||!amt){alert('Mete non + telefòn + montan');return;} var dest=findByNamePhone(name,phone); if(!dest){alert('Moun sa pa gen kont');return;} if(currentClient.balance<amt){alert('Balans ou pa ase');return;} currentClient.balance-=amt; dest.balance+=amt; var tx={date:new Date().toLocaleString(),type:'PATAJE BALANS',from:currentClient.acc,to:dest.acc,name:dest.name,amt:amt,fromName:currentClient.name,fromPhone:currentClient.phone,phone:dest.phone,note:'Pataj'}; txs.unshift(tx); save(); loginClient(); document.getElementById('sRes').innerHTML='<b>Pataje fèt!</b>'+resiHTML(tx);}
+function doRetrait(){if(!currentClient) return; var nm=(document.getElementById('rName').value.trim()||currentClient.name); var amt=parseFloat(document.getElementById('rAmt').value||0), curr=document.getElementById('rCurr').value, ph=document.getElementById('rPhone').value.trim(); if(!nm||!amt||!ph){alert('Mete NON + montan + telefòn');return;} var tx={date:new Date().toLocaleString(),type:'RETRÈ',from:currentClient.acc,to:currentClient.acc,name:nm,amt:amt,fromName:nm,fromPhone:currentClient.phone,phone:ph,note:'Retrè '+curr}; txs.unshift(tx); save(); loginClient(); document.getElementById('rRes').innerHTML='<b>Demann retrè anrejistre - '+nm+'</b>'+resiHTML(tx);}
+function doDepo(){if(!currentClient) return; var nm=(document.getElementById('dName').value.trim()||currentClient.name); var ph=(document.getElementById('dPhone').value.trim()||currentClient.phone); var amt=parseFloat(document.getElementById('dAmt').value||0), curr=document.getElementById('dCurr').value, method=document.getElementById('dMethod').value; if(!nm||!amt||!ph){alert('Mete NON + montan + telefòn');return;} var tx={date:new Date().toLocaleString(),type:'DEPO',from:currentClient.acc,to:currentClient.acc,name:nm,amt:amt,fromName:nm,fromPhone:currentClient.phone,phone:ph,note:'Depo '+method+' '+curr}; txs.unshift(tx); save(); loginClient(); document.getElementById('dRes').innerHTML='<b>Demann depo anrejistre - '+nm+'</b>'+resiHTML(tx);}
+function backupDownload(){var data=JSON.stringify({clients:clients,txs:txs,pubs:pubs,savedAt:new Date().toISOString()},null,2); var b=new Blob([data],{type:"application/json"}); var a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download="FRANCKY92-BACKUP-TOUT.json"; a.click();}
+function restoreBackup(inp){var f=inp.files[0]; if(!f) return; var rd=new FileReader(); rd.onload=function(){try{var j=JSON.parse(rd.result); if(j.clients){clients=j.clients; txs=j.txs||[]; pubs=j.pubs||[]; save(); alert('Tout bagay retabli! '+clients.length+' kliyan');}}catch(e){alert('Fichye a pa bon');}}; rd.readAsText(f);}
+function getShareText(){return "FRANCKY92 - Transfè Lajan Rapid! Ayiti 4% - Sendomeng / Kiba 7%. Kontak: franckyfloreus@gmail.com";}
+function shareWhatsApp(){window.open('https://wa.me/?text='+encodeURIComponent(getShareText()),'_blank');}
+function shareFacebook(){window.open('https://www.facebook.com/sharer/sharer.php?u=https://francky92.netlify.app&quote='+encodeURIComponent(getShareText()),'_blank');}
+function shareYouTube(){window.open('https://www.youtube.com/@franckyfloreus','_blank');}
+function sharePDF(){var txt="FRANCKY92 - PDF\nKontak: franckyfloreus@gmail.com\n"+txs.slice(0,50).map(function(t){return t.date+' | '+t.type+' | '+(t.fromName||'')+' -> '+(t.name||'')+' | '+(t.amt||0);}).join('\n'); var w=window.open('','_blank'); w.document.write('<pre>'+txt+'</pre><button onclick="window.print()">Enprime / Sove kòm PDF</button>');}
+function shareAll(){if(navigator.share){navigator.share({title:'FRANCKY92',text:getShareText()});}else{alert('Kopye: '+getShareText());}}
+function openScanner(){document.getElementById('scannerBox').classList.toggle('hidden');}
+function openVideoChat(){document.getElementById('videoBox').classList.toggle('hidden');}
+function startVideoChat(){var room=(document.getElementById('videoRoom').value.trim()||'FRANCKY92').replace(/[^A-Za-z0-9]/g,''); window.open('https://meet.jit.si/FRANCKY92-'+room,'_blank');}
+var scanStream=null;
+async function startCamera(){try{scanStream=await navigator.mediaDevices.getUserMedia({video:true}); var v=document.getElementById('scanVideo'); v.style.display='block'; v.srcObject=scanStream;}catch(e){alert('Kamera pa louvri. Bay pèmisyon.');}}
+function takePhoto(){var v=document.getElementById('scanVideo'); var c=document.getElementById('scanCanvas'); if(!v.srcObject){alert('Louvri kamera a anvan.');return;} c.width=v.videoWidth; c.height=v.videoHeight; c.getContext('2d').drawImage(v,0,0); document.getElementById('scanResult').innerHTML='<img src="'+c.toDataURL()+'" style="width:100%">';}
+function stopCamera(){if(scanStream){scanStream.getTracks().forEach(function(t){t.stop();}); scanStream=null; document.getElementById('scanVideo').style.display='none';}}
+function onScanPhoto(inp){var f=inp.files[0]; if(!f) return; var rd=new FileReader(); rd.onload=function(){document.getElementById('scanResult').innerHTML='<img src="'+rd.result+'" style="width:100%">';}; rd.readAsDataURL(f);}
+var LANGS={ht:{a:"Mwen Gen Kont"},fr:{a:"J'ai un Compte"},es:{a:"Tengo Cuenta"},en:{a:"I Have an Account"},zh:{a:"我有账户"},pt:{a:"Tenho Conta"},sw:{a:"Nina Akaunti"}};
+function setLang(l){try{localStorage.setItem('francky92_lang',l);}catch(e){} var sel=document.getElementById('langSelect'); if(sel) sel.value=l;}
+if(pubs.length===0){pubs=[{title:'Byenveni sou FRANCKY92',text:'Antre ak nimewo kont ou. Ayiti 4%. Sendomeng / Kiba / lòt peyi 7%.',country:'Tout Peyi',date:new Date().toLocaleString()}];}
+renderPubs();
+</script><script>
+// === PON v4.0 -> v8.3 (AJOUT SÈLMAN, PA CHANJE ANYEN) ===
+// Script v4.0 a itilize balanceGoud / commGoud, v8.3 itilize balance / commBal.
+// Pon sa a senkronize yo pou 2 yo mache ansanm, san efase anyen.
+if(typeof RATE_PESO_TO_GOUD==='undefined'){ var RATE_PESO_TO_GOUD = 2.1; }
+if(typeof fmtNum!=='function'){ function fmtNum(n){ return Number(n||0).toLocaleString(); } }
+if(typeof setText!=='function'){ function setText(id,t){ var el=document.getElementById(id); if(el) el.textContent=t; } }
+if(typeof saveStorage!=='function'){ function saveStorage(){ try{localStorage.setItem('francky92_clients',JSON.stringify(clients));localStorage.setItem('francky92_txs',JSON.stringify(txs));}catch(e){} } }
+if(typeof syncToGoogle!=='function'){ function syncToGoogle(o){ try{console.log('syncToGoogle',o);}catch(e){} } }
+if(typeof renderAll!=='function'){ function renderAll(){ try{if(typeof refreshBalance==='function') refreshBalance(); if(typeof renderAgentClients==='function') renderAgentClients();}catch(e){} } }
+// Senkronize chan yo: balance <-> balanceGoud, commBal <-> commGoud
+try{ for(var _i=0;_i<clients.length;_i++){ var _c=clients[_i]; if(_c.commGoud===undefined) _c.commGoud=_c.commBal||0; if(_c.balanceGoud===undefined) _c.balanceGoud=_c.balance||0; if(_c.commBal===undefined) _c.commBal=_c.commGoud||0; } }catch(e){}
+// Chak minit, apre peye 25 lan, kopye balanceGoud/commGoud tounen nan balance/commBal pou UI v8.3 a wè l
+setInterval(function(){ try{ for(var j=0;j<clients.length;j++){ var cc=clients[j]; if(cc.balanceGoud!==undefined) cc.balance=cc.balanceGoud; if(cc.commGoud!==undefined) cc.commBal=cc.commGoud; } if(currentClient){ if(currentClient.balanceGoud!==undefined) currentClient.balance=currentClient.balanceGoud; if(currentClient.commGoud!==undefined) currentClient.commBal=currentClient.commGoud; } }catch(e){} }, 60000);
+</script><script>
+// === ADISYON FRANCKY92 v4.0 (SAN EFASE SA KI LA DEJA) ===
+
+function getMonthlyCycleKey(dateObj) {
+  var d = dateObj || new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+}
+
+function checkMonthlyCommissionPayout() {
+  var now = new Date();
+  if (now.getDate() < 25) return;
+  var cycleKey = getMonthlyCycleKey(now);
+  var changed = false;
+
+  for (var i = 0; i < clients.length; i++) {
+    var c = clients[i];
+    var isAO = c && (c.type === "otorize" || c.type === "ajan_otorize");
+    var pendingComm = Number(c.commGoud || 0);
+    if (isAO && pendingComm > 0 && c.lastAutoPayoutCycle !== cycleKey) {
+      c.balanceGoud = Number(c.balanceGoud || 0) + pendingComm;
+      c.commGoud = 0;
+      c.lastAutoPayoutCycle = cycleKey;
+
+      if (currentClient && String(currentClient.acc) === String(c.acc)) {
+        currentClient.balanceGoud = c.balanceGoud;
+        currentClient.commGoud = 0;
+        currentClient.lastAutoPayoutCycle = cycleKey;
+      }
+
+      txs.unshift({
+        id: "PAY25-" + cycleKey + "-" + c.acc,
+        type: "AUTO_PAYOUT_25",
+        ownerAcc: c.acc,
+        toName: c.name,
+        amountGoud: pendingComm,
+        date: now.toISOString()
+      });
+
+      syncToGoogle({
+        action: "auto_payout_25",
+        cycle: cycleKey,
+        acc: c.acc,
+        name: c.name,
+        amountGoud: pendingComm
+      });
+      changed = true;
+    }
+  }
+
+  if (changed) {
+    saveStorage();
+    if (typeof renderAll === "function") renderAll();
+  }
+}
+
+function resolveTransferFeeRate() {
+  var country = (currentClient && currentClient.country) || "";
+  var methodEl = document.getElementById("tMethod");
+  var method = methodEl ? methodEl.value : "";
+  if (method === "Natcash" || method === "MonCash") return 0.04;
+  if (country.toLowerCase().indexOf("haiti") !== -1 || country.toLowerCase().indexOf("ayiti") !== -1) {
+    return 0.04;
+  }
+  return 0.07;
+}
+
+// Amelyore calcTransfer() san kraze ansyen referans yo
+var _baseCalcTransfer = typeof calcTransfer === "function" ? calcTransfer : null;
+calcTransfer = function () {
+  var currEl = document.getElementById("tCurr");
+  var amtEl = document.getElementById("tAmt");
+  if (!currEl || !amtEl) {
+    if (_baseCalcTransfer) _baseCalcTransfer();
+    return;
+  }
+  var curr = currEl.value;
+  var amt = Number(amtEl.value || 0);
+  if (amt <= 0) {
+    setText("calcDetail", "Mete montan an.");
+    return;
+  }
+  var goudAmt = curr === "Peso" ? amt * RATE_PESO_TO_GOUD : amt;
+  var rate = resolveTransferFeeRate();
+  var fee = goudAmt * rate;
+  var net = Math.max(0, goudAmt - fee);
+  var pctLabel = Math.round(rate * 100) + "%";
+  setText(
+    "calcDetail",
+    "Voye: " + fmtNum(goudAmt) + " Goud • Frè (" + pctLabel + "): " + fmtNum(fee) + " Goud • Moun nan resevwa: " + fmtNum(net) + " Goud"
+  );
+};
+
+// Kòd Google Apps Script pou w mete nan Extensions > Apps Script si w vle sèvè a resevwa tout evènman yo:
+var FRANCKY92_APPS_SCRIPT_TEMPLATE = [
+  "function doPost(e) {",
+  "  var ss = SpreadsheetApp.getActiveSpreadsheet();",
+  "  var sheet = ss.getSheetByName('Logs') || ss.insertSheet('Logs');",
+  "  var raw = (e && e.postData && e.postData.contents) ? e.postData.contents : '{}';",
+  "  var data = JSON.parse(raw);",
+  "  sheet.appendRow([new Date(), data.action || 'event', JSON.stringify(data)]);",
+  "  return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);",
+  "}"
+].join("\n");
+
+(function runFrancky92Additions() {
+  checkMonthlyCommissionPayout();
+  calcTransfer();
+  setInterval(checkMonthlyCommissionPayout, 60000);
+})();
+</script><script>
+function gateTab(tab){var l=document.getElementById('gateLogin');var c=document.getElementById('gateCreate');if(tab==='login'){if(l)l.classList.remove('hidden');if(c)c.classList.add('hidden');}else{if(c)c.classList.remove('hidden');if(l)l.classList.add('hidden');}}
+function gateLogin(){var a=(document.getElementById('gAcc').value||'').trim();var a2=(document.getElementById('gAcc2').value||'').trim();var m=document.getElementById('gateMsg');if(!a||a!==a2){if(m)m.textContent='Nimewo yo pa menm.';return;}var c=clients.find(function(x){return String(x.acc)===String(a);});if(!c){if(m)m.textContent='Kont sa pa egziste. Kreye l anvan.';return;}if(c.blocked){if(m)m.textContent='Kont bloke.';return;}enterApp(c);}
+function gateAdmin(){var k=(document.getElementById('gAdminKey').value||'').trim();if(k!==ADMIN_KEY){alert('Kle Admin pa bon.');return;}var c=clients.find(function(x){return String(x.acc)==='809419';});if(!c){c={name:'Administrasyon General',acc:'809419',country:'Haiti',phone:'43974322',balance:0,balancePeso:0,commBal:0,type:'admin',blocked:false};clients.push(c);}enterApp(c);}
+function gateCreate(){var n=(document.getElementById('gcName').value||'').trim();var a=(document.getElementById('gcAcc').value||'').trim();var a2=(document.getElementById('gcAcc2').value||'').trim();var m=document.getElementById('gateCreateMsg');if(!n||!a){if(m)m.textContent='Mete non ak nimewo kont.';return;}if(a!==a2){if(m)m.textContent='Nimewo yo pa menm.';return;}if(clients.find(function(x){return String(x.acc)===String(a);})){if(m)m.textContent='Nimewo sa deja egziste.';return;}var c={name:n,acc:a,country:document.getElementById('gcCountry').value,phone:(document.getElementById('gcPhone').value||'').trim(),balance:0,balancePeso:0,commBal:0,type:document.getElementById('gcType').value,blocked:false};clients.push(c);try{localStorage.setItem('francky92_clients',JSON.stringify(clients));}catch(e){}alert('Kont kreye! Antre kounye a.');gateTab('login');}
+function enterApp(c){currentClient=c;if(c.type==='admin'){isAdmin=true;}document.getElementById('gate').classList.add('hidden');document.getElementById('app').classList.remove('hidden');var wb=document.getElementById('welcomeBanner');if(wb){wb.classList.remove('hidden');wb.textContent='Bonjou, '+c.name+' - Ou antre!';}if(typeof refreshBalance==='function')refreshBalance();if(typeof loginClient==='function')loginClient();showPage(isAdmin?'admin':'kliyan');}
+function showPage(p){var ids=['admin','ajanOtorize','pubs','kliyan','sms','transfert','retr','depo'];ids.forEach(function(id){var e=document.getElementById(id);if(e)e.classList.toggle('hidden',id!==p);});if(p==='ajanOtorize'&&typeof renderAgentClients==='function')renderAgentClients();}
+function logoutApp(){currentClient=null;isAdmin=false;document.getElementById('app').classList.add('hidden');document.getElementById('gate').classList.remove('hidden');}
+function loginAdmin(){var k=(document.getElementById('adminKey').value||'').trim();var m=document.getElementById('adminMsg');if(k!==ADMIN_KEY){if(m)m.textContent='Kle pa bon.';return;}document.getElementById('adminZone').classList.remove('hidden');if(m)m.textContent='Admin antre';}
+function toggleAdminMenu(){var e=document.getElementById('adminQuickMenu');if(e)e.classList.toggle('hidden');}
+function renderQuickMenu(){var q=(document.getElementById('quickSearch').value||'').toLowerCase();var el=document.getElementById('quickList');if(!el)return;el.innerHTML=clients.filter(function(c){return c.name.toLowerCase().indexOf(q)!==-1;}).map(function(c){return '<div class=item>'+c.name+' - '+(c.balance||0)+' Goud</div>';}).join('');}
+function refreshBalance(){if(!currentClient)return;var b=document.getElementById('balanceMain');if(b)b.textContent=(currentClient.balance||0)+' Goud';var bp=document.getElementById('balancePeso');if(bp)bp.textContent=(currentClient.balancePeso||0)+' Peso';var ab=document.getElementById('agentCommBal');if(ab)ab.textContent=(currentClient.commBal||0)+' Goud';var ap=document.getElementById('agentPageCommBal');if(ap)ap.textContent=(currentClient.commBal||0)+' Goud';}
+function saveClient(){if(!isAdmin){alert('Admin selman');return;}var n=(document.getElementById('aName').value||'').trim();var ph=(document.getElementById('aPhone').value||'').trim();var amt=parseFloat(document.getElementById('aAmt').value||0);var amtP=parseFloat(document.getElementById('aAmtPeso').value||0);if(!n||!ph){alert('Mete non ak telefon');return;}var c=findByNamePhone(n,ph);if(!c){c={name:n,acc:String(Date.now()).slice(-6),country:document.getElementById('aCountry').value,phone:ph,balance:0,balancePeso:0,commBal:0,type:document.getElementById('aType').value,blocked:false};clients.push(c);}c.balance+=amt;c.balancePeso+=amtP;try{localStorage.setItem('francky92_clients',JSON.stringify(clients));}catch(e){}var m=document.getElementById('adminRechargeMsg');if(m)m.textContent='Rechaje: '+n+' '+amt+' Goud';}
+function createAgentOtorize(){if(!isAdmin){alert('Admin selman');return;}var n=(document.getElementById('aoName').value||'').trim();var ph=(document.getElementById('aoPhone').value||'').trim();var a=(document.getElementById('aoAcc').value||'').trim();var m=document.getElementById('aoMsg');if(!n||!a){if(m)m.textContent='Mete non ak nimewo kont.';return;}if(clients.find(function(x){return String(x.acc)===String(a);})){if(m)m.textContent='Nimewo sa deja egziste.';return;}clients.push({name:n,acc:a,country:document.getElementById('aoCountry').value,phone:ph,balance:0,balancePeso:0,commBal:0,type:'otorize',blocked:false});try{localStorage.setItem('francky92_clients',JSON.stringify(clients));}catch(e){}if(m)m.textContent='Ajan Otorize '+n+' kreye!';}
+function agentCreateClient(){if(!currentClient||currentClient.type!=='otorize'){alert('Sel Ajan Otorize');return;}var n=(document.getElementById('agCliName').value||'').trim();var ph=(document.getElementById('agCliPhone').value||'').trim();var a=(document.getElementById('agCliAcc').value||'').trim();var p1=document.getElementById('agCliPass').value;var p2=document.getElementById('agCliPass2').value;var m=document.getElementById('agCliMsg');if(!n||!a||!p1){if(m)m.textContent='Mete non, nimewo kont ak modpas.';return;}if(p1!==p2){if(m)m.textContent='Modpas yo pa menm.';return;}if(clients.find(function(x){return String(x.acc)===String(a);})){if(m)m.textContent='Nimewo sa deja egziste.';return;}clients.push({name:n,acc:a,country:document.getElementById('agCliCountry').value,phone:ph,password:p1,balance:0,balancePeso:0,commBal:0,type:'kliyan',agentOwner:currentClient.acc,blocked:false});try{localStorage.setItem('francky92_clients',JSON.stringify(clients));}catch(e){}renderAgentClients();if(m)m.textContent='Kliyan '+n+' kreye!';}
+function loadSMS(){var e=document.getElementById('smsStatus');if(e)e.textContent='Pa gen SMS pou kounye a. Konekte MacroDroid jan li ekri nan paj SMS la.';}
+function testSMS(){var e=document.getElementById('smsStatus');if(e)e.textContent='SMS tes: Natcash - Kod ou se 123456';}
+function renderSMS(){}
+</script></body></html>
